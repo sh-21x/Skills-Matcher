@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>اختيار المهارات</title>
+  <link rel="stylesheet" href="/css/style.css">
+  
+</head>
+<body>
+  <!-- شريط التنقل -->
+  <nav style="text-align: center; margin-bottom: 20px;">
+    <a href="/views/about.html" style="margin: 0 10px;">عن الموقع</a>
+    <a href="/views/dashboard.html" style="margin: 0 10px;">الرئيسية</a>
+    <a href="/views/login.html" style="margin: 0 10px;">تسجيل الدخول</a>
+    <a href="/views/register.html" style="margin: 0 10px;">إنشاء حساب</a>
+    <a href="/views/feedback.html" style="margin: 0 10px;">التقييم</a>
+  </nav>
+  
+
+  <!-- محتوى الصفحة -->
+  <div class="container">
+    <h2>اختر مهاراتك</h2>
+    <form action="/submit-skills" method="POST">
+      <label for="skills">المهارات:</label>
+      <select id="skills" name="skills[]" multiple>
+        <option value="برمجة">برمجة</option>
+        <option value="تصميم">تصميم</option>
+        <option value="تحليل بيانات">تحليل بيانات</option>
+        <option value="تسويق رقمي">تسويق رقمي</option>
+        <option value="إدارة مشاريع">إدارة مشاريع</option>
+        <option value="ذكاء اصطناعي">ذكاء اصطناعي</option>
+        <option value="شبكات">شبكات</option>
+        <option value="أمن سيبراني">أمن سيبراني</option>
+        <option value="دعم فني">دعم فني</option>
+        <option value="كتابة محتوى">كتابة محتوى</option>
+        <!-- أضف المزيد حسب الحاجة -->
+      </select>
+
+      <button type="submit">حفظ المهارات</button>
+    </form>
+  </div>
+</body>
+</html>

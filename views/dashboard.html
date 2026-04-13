@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الرئيسية</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .autocomplete-list {
+      background: white;
+      border: 1px solid #ccc;
+      max-height: 150px;
+      overflow-y: auto;
+      border-radius: 8px;
+      margin-top: 5px;
+      position: absolute;
+      z-index: 1000;
+      width: 90%;
+    }
+
+    .autocomplete-list div {
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .autocomplete-list div:hover {
+      background-color: #e9e9e9;
+    }
+
+    .skill-badge {
+      display: inline-block;
+      background: #007bff;
+      color: white;
+      padding: 5px 10px;
+      margin: 5px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/views/dashboard.html">الرئيسية</a>
+    <a href="/views/login.html">تسجيل الدخول</a>
+    <a href="/views/register.html">إنشاء حساب</a>
+    <a href="/views/feedback.html">التقييم</a>
+  </nav>
+
+  <div class="transparent-box">
+    <h2>اختر مهاراتك</h2>
+    <form id="skillsForm">
+      <div style="position: relative;">
+        <input type="text" id="skillInput" placeholder="اكتب مهارة..." autocomplete="off">
+        <div id="autocomplete-list" class="autocomplete-list"></div>
+      </div>
+      <div id="selectedSkills" style="margin-top: 15px;"></div>
+
+      <input type="submit" value="عرض الوظائف والشركات">
+    </form>
+
+    <div id="results" style="margin-top: 30px;"></div>
+  </div>
+
+  <script>
+    const skills = [
+      "برمجة", "تصميم", "تحليل بيانات", "ذكاء اصطناعي", "إدارة مشاريع", "كتابة محتوى", "تسويق رقمي", "دعم فني", "شبكات", "أمن سيبراني", "محاسبة", "مالية"
+    ];
+
+    const jobs = {
+      "برمجة": { title: "مطور برامج", companies: ["شركة ألف", "شركة باء"] },
+      "تصميم": { title: "مصمم جرافيك", companies: ["استوديو تصميم", "وكالة إعلانات"] },
+      "تحليل بيانات": { title: "محلل بيانات", companies: ["شركة بيانات", "مركز أبحاث"] },
+      "ذكاء اصطناعي": { title: "مهندس ذكاء اصطناعي", companies: ["شركة تقنيات", "شركة روبوتات"] },
+      "إدارة مشاريع": { title: "مدير مشروع", companies: ["شركة مقاولات", "شركة استشارات"] },
+      "كتابة محتوى": { title: "كاتب محتوى", companies: ["مجلة رقمية", "موقع إلكتروني"] },
+      "تسويق رقمي": { title: "مسوق رقمي", companies: ["شركة تسويق", "وكالة دعاية"] },
+      "دعم فني": { title: "أخصائي دعم فني", companies: ["شركة اتصالات", "شركة تقنية"] },
+      "شبكات": { title: "مهندس شبكات", companies: ["شركة شبكات", "مركز بيانات"] },
+      "أمن سيبراني": { title: "أخصائي أمن معلومات", companies: ["شركة أمنية", "مركز دفاع إلكتروني"] },
+      "محاسبة": { title: "محاسب", companies: ["شركة مالية", "مكتب محاسبة"] },
+      "مالية": { title: "محلل مالي", companies: ["بنك", "شركة استثمار"] }
+    };
+
+    const skillInput = document.getElementById('skillInput');
+    const autocompleteList = document.getElementById('autocomplete-list');
+    const selectedSkillsDiv = document.getElementById('selectedSkills');
+    const resultsDiv = document.getElementById('results');
+    let selectedSkills = [];
+
+    skillInput.addEventListener('input', function() {
+      const input = this.value.toLowerCase();
+      autocompleteList.innerHTML = '';
+      if (!input) return;
+
+      const filteredSkills = skills.filter(skill => skill.toLowerCase().includes(input));
+      filteredSkills.forEach(skill => {
+        const div = document.createElement('div');
+        div.textContent = skill;
+        div.addEventListener('click', function() {
+          if (!selectedSkills.includes(skill)) {
+            selectedSkills.push(skill);
+            updateSelectedSkills();
+          }
+          skillInput.value = '';
+          autocompleteList.innerHTML = '';
+        });
+        autocompleteList.appendChild(div);
+      });
+    });
+
+    function updateSelectedSkills() {
+      selectedSkillsDiv.innerHTML = '';
+      selectedSkills.forEach(skill => {
+        const span = document.createElement('span');
+        span.className = 'skill-badge';
+        span.textContent = skill;
+        selectedSkillsDiv.appendChild(span);
+      });
+    }
+
+    document.getElementById('skillsForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      resultsDiv.innerHTML = '';
+      selectedSkills.forEach(skill => {
+        if (jobs[skill]) {
+          const job = jobs[skill];
+          const div = document.createElement('div');
+          div.innerHTML = `<h3>${job.title}</h3><p>الشركات: ${job.companies.join(", ")}</p>`;
+          resultsDiv.appendChild(div);
+        }
+      });
+    });
+
+    document.addEventListener('click', function(e) {
+      if (!autocompleteList.contains(e.target) && e.target !== skillInput) {
+        autocompleteList.innerHTML = '';
+      }
+    });
+  </script>
+
+</body>
+</html>

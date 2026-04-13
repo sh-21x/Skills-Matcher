@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>إنشاء حساب</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <nav>
+    <a href="/views/dashboard.html">الرئيسية</a>
+    <a href="/views/login.html">تسجيل الدخول</a>
+    <a href="/views/register.html">إنشاء حساب</a>
+    <a href="/views/feedback.html">التقييم</a>
+  </nav>
+
+  <div class="transparent-box">
+    <h2>إنشاء حساب جديد</h2>
+    <form method="POST" action="/register">
+      <label for="username">اسم المستخدم:</label>
+      <input type="text" id="username" name="username" required>
+
+      <label for="email">البريد الإلكتروني:</label>
+      <input type="text" id="email" name="email" required>
+
+      <label for="password">كلمة المرور:</label>
+      <input type="password" id="password" name="password" required>
+
+      <input type="submit" value="تسجيل">
+    </form>
+
+    <p style="text-align: center; margin-top: 10px;">
+      لديك حساب بالفعل؟ <a href="/views/login.html">تسجيل الدخول</a>
+    </p>
+  </div>
+
+</body>
+</html>

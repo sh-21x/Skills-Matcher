@@ -1,0 +1,18 @@
+{
+    "name": "skills-matching",
+    "version": "1.0.0",
+    "description": "تطبيق مطابقة المهارات مع الوظائف المناسبة",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "author": "Your Name",
+    "license": "MIT",
+    "dependencies": {
+        "body-parser": "^1.20.3",
+        "ejs": "^3.1.9",
+        "express": "^4.21.2",
+        "express-session": "^1.17.3",
+        "sqlite3": "^5.1.7"
+    }
+}
